@@ -1,0 +1,1824 @@
+/*--------------------------Спецификация--------------------------------------------------*/
+
+
+
+
+
+
+body,
+html {
+	font-family: "Montserrat", serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: #1c1b1b;
+	margin: 0;
+	padding: 0;
+    line-height: normal;
+
+
+}
+
+p.woocommerce-LostPassword.lost_password {
+    display: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0;
+	padding: 0;
+	font-family: 'Josefin Sans', serif;
+    color: #4d3720;
+    font-weight: 400;
+	font-size: 40px;
+}
+
+
+.container {
+    width: 100%;
+    max-width: 1470px;
+    margin: 0 auto;
+    padding: 0 15px; /* Отступы по бокам */
+    box-sizing: border-box; /* Включаем padding в общую ширину */
+}
+
+
+button.btn,
+button.btn:hover,
+button.btn:focus {
+	font-family: 'Josefin Sans', serif;
+	outline: none;
+	border: none;
+    font-weight: 400;
+    font-size: 20px;
+    text-align: center;
+    color: #fff;
+	cursor: pointer;
+	border: none;
+    border-radius: 500px;
+    padding: 21px 30px;
+	transition: all 0.5s ease;
+    background: #4d3720;
+}
+
+
+
+
+p {
+	margin: 0;
+	padding: 0;
+    font-weight: 500;
+    font-size: 20px;
+    color: #1c1b1b;
+    width: 100%;
+    font-family: 'Montserrat';
+}
+
+img {
+	border: 0;
+	vertical-align: middle;
+	transition: all 0.5s ease;
+}
+
+ul,
+li {
+	display: block;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+
+}
+
+a {
+	text-decoration: none;
+	cursor: pointer;
+	transition: all 0.5s ease;
+}
+
+a:hover {
+	text-decoration: none;
+}
+
+
+.logo {
+    max-width: 70px;
+}
+
+.logo img {
+    width: 100%;
+}
+nav.menu a {
+    font-weight: 400;
+    font-size: 16px;
+    color: #4d3720;
+    border-bottom: 1px solid #4d372000;
+}
+
+ul.menu-list {
+    display: flex;
+    gap: 40px;
+}
+
+nav.menu a:hover {
+    border-bottom: 1px solid #4d3720;
+}
+
+header.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+button.menu-button {
+    background: rgba(197, 150, 107, 0.2);
+    border-radius: 500px;
+    padding: 1px 1px 1px 20px;
+    display: flex
+;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    font-size: 16px;
+    color: #4d3720;
+    transition: all 0.5s ease;
+    border: none;
+    font-family: 'Josefin Sans';
+}
+
+
+
+header.header {
+    padding: 16px 0;
+    background: #f7f2ee;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+button.menu-button:hover {
+    background: rgb(197 150 107);
+    color: #fff;
+}
+.hero-image {
+    max-width: 300px;
+    position: absolute;
+    right: 33px;
+    bottom: 0;
+    /* height: 700px; */
+    /* width: 100%; */
+}
+
+.hero-image img {
+    width: 100%;
+    /* height: 100%; */
+}
+
+section.hero .container {
+    position: relative;
+}
+
+section.hero {
+    background: #f7f2ee;
+    overflow: hidden;
+}
+
+section.hero .container {
+    /* height: calc(100vh - 90px); */
+    /* max-height: 740px; */
+}
+
+h1.hero-title {
+    font-size: 60px;
+    text-transform: uppercase;
+    max-width: 980px;
+    width: 100%;
+}
+
+h1.hero-title span {
+    font-style: italic;
+    font-weight: 700;
+}
+
+.hero-content {
+    padding: 150px 0 100px;
+}
+
+p.hero-description {
+    max-width: 655px;
+    margin: 30px 0 50px;
+}
+section.home-1 {
+    background: #c5966b;
+    padding: 100px 0;
+}
+
+.preparation {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+p.preparation__desc {
+    font-weight: 400;
+    font-size: 30px;
+    color: #4d3720;
+    font-family: 'Josefin Sans';
+    border-radius: 20px;
+    padding: 20px;
+    background: #fff;
+}
+
+.preparation__wrap-img {
+    display: flex;
+    margin: 10px -5px 0;
+}
+
+.preparation-image {
+    padding: 0 5px;
+}
+
+.preparation-image img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+p.preparation__content {
+    font-size: 25px;
+    color: #fff;
+}
+section.home-2 {
+    background: linear-gradient(180deg, #e5d1be 10.77%, rgba(255, 255, 255, 0) 77.08%);
+    padding: 50px 0;
+}
+
+ul.features__list {
+    display: flex;
+    align-items: center;
+    margin: -11px;
+    flex-wrap: wrap;
+justify-content:center;
+}
+
+li.features__item {
+    flex: 0 1 33.3333%;
+    padding: 11px;
+}
+
+.features__list-wrap {
+    border: 1px solid #e5d1be;
+    border-radius: 40px;
+    padding: 50px 40px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.features__list-wrap p {
+    font-size: 18px;
+}
+
+.features__list-wrap img {
+    max-width: 40px;
+    width: 100%;
+}
+
+section.hero-3 {
+    padding: 100px 0;
+}
+
+h2.success-title {
+    text-transform: uppercase;
+    margin-bottom: 50px;
+}
+
+h2.success-title span {
+    font-style: italic;
+    font-weight: 700;
+    color: #c5966b;
+}
+
+.success-content {
+    width: 100%;
+    max-width: 700px;
+}
+
+span.success-desc {
+    font-weight: 700;
+    margin: 50px 0 30px;
+    display: block;
+}
+
+.success {
+    display: flex;
+    align-items: flex-start;
+    gap: 38px;
+}
+
+.success-image img {
+    width: 100%;
+}
+
+p.success-description {
+    font-size: 16px;
+}
+section.hero-4 {
+    background: #f1ede5;
+    padding: 100px 0;
+}
+
+h2.tarif__title {
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+}
+
+h2.tarif__title span {
+    font-style: italic;
+    font-weight: 700;
+    color: #c5966b;
+}
+ul.tarif__list {
+    display: flex;
+    margin: 50px -15px 0;
+}
+
+li.tarif__item {
+    flex: 0 1 33.33333%;
+    padding: 0 15px;
+}
+
+.tarif_list-wrapper {
+    height: 100%;
+    border-radius: 40px;
+    padding: 20px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+
+.tarif_list-wrapper span {
+    border-radius: 50px;
+    padding: 10px;
+    background: rgba(197, 150, 107, 0.2);
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: 'Josefin Sans';
+    width: 100%;
+    height: 60px;
+}
+
+h3.tarif__item-title {
+    font-weight: 700;
+    font-size: 18px;
+    margin: 20px 0 30px;
+    font-family: 'Montserrat';
+}
+
+p.tarif__item-desc {
+    font-size: 14px;
+}
+
+li.tarif__item-wrap-item h4 {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+li.tarif__item-wrap-item ol {
+    display: list-item;
+    list-style-type: disc;
+    margin: 0;
+    padding: 0;
+    margin-left: 15px;
+    font-size: 14px;
+}
+li.tarif__item-wrap-item ol:not(:last-of-type) {
+    margin-bottom: 5px;
+}
+.tarif__item-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 30px 0 0 0;
+    height: 100%;
+    
+}
+
+li.tarif__item-wrap-item ol span {
+    font-weight: 700;
+    font-size: 14px;
+    background: none;
+    text-align: start;
+    display: block;
+    padding: 0;
+    color: #c5966b;
+    height: auto;
+}
+.tarif__item-wrap > ul:last-child {
+    margin-top: auto;
+}
+a.tarif-button.btn {
+    margin-top: 30px;
+    font-family: 'Josefin Sans', serif;
+	outline: none;
+	border: none;
+    font-weight: 400;
+    font-size: 20px;
+    text-align: center;
+    color: #fff;
+	cursor: pointer;
+	border: none;
+    border-radius: 500px;
+    padding: 21px 30px;
+	transition: all 0.5s ease;
+    background: #4d3720;
+}
+.nav-tabs .nav-link {
+    border-radius: 500px;
+    padding: 15px 30px;
+    background: rgba(197, 150, 107, 0.2);
+    font-family: 'Josefin Sans', serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #4d3720;
+    margin: 0;
+    border: none;
+}
+
+.nav-tabs .nav-link.active {
+    background: #c5966b;
+    color: #fff;
+}
+
+.reviews.h2 {
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+}
+
+.reviews h2 {
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+}
+
+.reviews h2 span {
+    font-style: italic;
+    font-weight: 700;
+    color: #c5966b;
+}
+
+section.hero-5 {
+    padding: 100px 0;
+}
+
+ul#myTab {
+    display: flex;
+    gap: 20px;
+    border: none;
+}
+.reviews-tab__wrapper {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.tab-content {
+    position: relative;
+    margin: 50px 0 0 0;
+}
+
+/* Слайдер */
+.slick-slider{}
+/* Слайдер запущен */
+.slick-slider.slick-initialized{}
+/* Слайдер с точками */
+.slick-slider.slick-dotted{}
+/* Ограничивающая оболочка */
+.slider__foto .slick-list {
+    overflow: hidden;
+    width: 100%;
+}
+/* Лента слайдов */
+.slider__foto .slick-track{
+    display: flex;
+}
+
+.slider__foto img {
+    margin-right: 20px;
+}
+.slider__foto .slick-arrow{
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    font-size: 0;
+    width: 30px;
+    height: 30px;
+    border: none;
+    margin: -25px 0 0 0;
+}
+.slider .slick-dots{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
+.slider .slick-dots li{
+    margin: 0;
+    padding: 0;
+    width: 10px;
+    height: 10px;
+    background: rgba(197, 150, 107, 0.2);
+    border-radius: 100%;
+    
+}
+/* Активная точка */
+.slider .slick-dots li.slick-active{
+    background: rgb(197, 150, 107);
+}
+/* Элемент точки */
+.slider .slick-dots li button{
+    display: none;
+}
+.tarif-sertifikat h4 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.tarif-sertifikat {
+    border-radius: 20px;
+    padding: 20px;
+    background: #fff;
+    margin-top: 50px;
+}
+section.home-6 {
+    padding: 100px 0;
+    background: #f1ede5;
+}
+
+h2.faq-title {
+    text-transform: uppercase;
+}
+
+h2.faq-title span {
+    font-style: italic;
+    font-weight: 700;
+    color: #c5966b;
+}
+
+div#faqAccordion {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.accordion-button {
+    padding: 40px;
+    font-weight: 700;
+    font-size: 25px;
+    color: #4d3720 !important;
+    font-family: 'Josefin Sans', serif;
+}
+
+.accordion-item {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+}
+
+.accordion-body {
+    padding: 0 40px 40px 40px;
+}
+
+.accordion-body p {
+    font-weight: 500;
+    font-size: 20px;
+    color: #4d3720;
+}
+
+.accordion-button:not(.collapsed),
+.accordion-button:focus {
+    background: none;
+    box-shadow: none;
+}
+
+
+/* Убираем стандартную стрелку */
+.accordion-button::after {
+    background-image: url('../img/arrow-faq.svg') !important;
+
+  }
+
+  /* Скрыть ссылку редактирования */
+.post-edit-link {
+    display: none;
+}
+
+/* Скрыть заголовок страницы "Мой аккаунт" */
+.entry-header  {
+    display: none;
+}
+
+select.product-variations-select {
+    display: flex;
+    margin-top: 20px;
+    padding: 15px 30px;
+    border-radius: 50px;
+    border-color: #4D3720;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: center;
+    color: #4d3720;
+    width: 100%;
+}
+
+a.tarif-button.btn.button.buy-now-button {
+    width: 100%;
+    margin-top: 10px;
+}
+nav.woocommerce-MyAccount-navigation {
+    display: none;
+}
+header.header-lk .container p {
+    max-width: max-content;
+    text-align: end;
+}
+
+.welcome p {
+    max-width: none;
+}
+
+.welcome {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: end;
+    justify-content: center;
+}
+
+.welcome h3 {
+    font-family: 'Josefin Sans', serif;
+    font-weight: 400;
+    font-size: 20;
+    color: #4d3720;
+}
+
+.welcome p {
+
+    font-style: italic;
+    font-weight: 700;
+    font-size: 20;
+    color: #c5966b;
+}
+.account-left {border-right: 1px solid #4d3720;padding-right: 50px;}
+
+.modules-tabs tab-item.active {
+    border-radius: 500px;
+    padding: 15px 30px;
+    width: 229px;
+    height: 50px;
+}
+
+.modules-tabs li.tab-item {
+    border-radius: 500px;
+    padding: 15px 30px;
+    line-height: normal;
+    font-weight: 400;
+    font-size: 20px;
+    color: #4d3720;
+    text-align: center;
+    background: rgba(197, 150, 107, 0.2);
+    font-family: 'Josefin Sans';
+	cursor: pointer;
+}
+
+.modules-tabs li.tab-item.active {
+    background: #c5966b;
+    color: #fff;
+}
+
+.dashboard-content {
+    display: flex;
+    gap: 50px;
+    margin: 50px 0;
+}
+
+.modules-tabs ul.tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modules-tabs {
+    margin-top: 30px;
+}
+
+.lessons-list {
+    display: flex;
+    flex-direction: revert;
+    margin: -20px;
+    flex-wrap: wrap;
+}
+
+.lesson-item__wrapper {
+    flex: 0 1 33.3333%;
+    padding: 20px;
+}
+.lesson-blocked {
+    opacity: 0.6; /* Полупрозрачность */
+    pointer-events: none; /* Блокировка кликов */
+}
+
+.lesson-blocked-message {
+    color: red;
+    font-weight: bold;
+}
+.lesson__wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -20px;
+    padding-top: 30px;
+}
+
+.lesson-item {
+    border: 1px solid #e5d1be;
+    border-radius: 40px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.lesson-item img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.lesson-item h2 a {
+    color: #c5966b;
+    font-style: italic;
+    font-family: 'Josefin Sans';
+    font-weight: 700;
+    padding: 20px 20px 10px 20px;
+    display: block;
+}
+
+.lesson-modules {
+    margin: 0 20px 10px;
+}
+
+a.lesson-btn.btn {
+    margin: 20px;
+    background: #4d3720;
+    border-radius: 500px;
+    font-weight: 400;
+    font-size: 20px;
+    color: #fff;
+    padding: 20px;
+    display: block;
+}
+
+p.lesson-blocked-message {
+    margin: 20px;
+}
+.account-left {
+    flex: 0 1 20%;
+}
+
+.account-right {
+    flex: 0 1 80%;
+}
+.lesson-video {
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    background: #000;
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+video#lesson-video {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+article.lesson-details h1 {
+    margin-bottom: 20px;
+    font-size: 60px;
+    text-transform: uppercase;
+    color: #4d3720;
+    font-weight: 400;
+}
+button.btn-back.btn {
+    display: block;
+    margin: 40px 0;
+}
+
+.lesson-description {
+    margin: 30px 0 100px;
+}
+footer.footer {
+    background: #1c1b1b;
+    padding: 100px 0;
+}
+
+.footer_wrap img {
+    width: 100%;
+    max-width: 100px;
+}
+
+footer.footer a {
+    font-size: 16px;
+    color: #fff;
+}
+
+.footer_wrap a {
+    font-size: 25px !important;
+}
+
+.footer_wrap {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: space-between;
+    border-bottom: 1px solid hsl(0deg 0% 100% / 20%);
+    padding-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-rechtliches {
+    padding-top: 25px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer_wrap-text {
+    padding-top: 100px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: space-between;
+}
+div#lesson-warning {
+    background: #000000;
+    padding: 10px;
+    text-align: center;
+    color: #fff;
+}
+.slider-video {
+    margin-right: 20px;
+    border-radius: 40px;
+}
+.slider.slider__video{
+    overflow: hidden;
+}
+.thankyou__wrapper {
+    margin: 100px auto;
+    max-width: 900px;
+    width: 100%;
+    background: #f1ede5;
+    padding: 50px;
+    border-radius: 40px;
+    text-align: center;
+}
+.order-information {
+    margin-top: 100px;
+}
+.wp-block-woocommerce-checkout {
+    margin: 100px auto 100px !important;
+    padding-top: 24px;
+}
+.form-control-cf7 {
+    border-radius: 500px;
+    padding: 20px;
+    width: 100%;
+    border: none;
+    background: rgba(197, 150, 107, 0.2);
+    font-weight: 400;
+    font-size: 16px;
+    color: #4d3720;
+}
+.form-control-cf7__wrapper p {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-control-cf7__wrapper {
+    max-width: 584px;
+}
+
+.btn.btn-cf7 {
+    border-radius: 500px;
+    padding: 18px 30px;
+    background: #4d3720;
+    font-weight: 400;
+    font-size: 25px;
+    text-align: center;
+    color: #fff;
+    margin-top: 20px;
+    font-family: 'Josefin Sans';
+}
+input::placeholder {
+    color: #4d3720;
+    font-weight: 400;
+    font-size: 16px;
+    font-family: 'Josefin Sans';
+}
+h2.kontaktieren-title {
+    text-transform: uppercase;
+}
+
+h2.kontaktieren-title span {
+    font-style: italic;
+    font-weight: 700;
+    color: #c5966b;
+}
+
+.kontaktieren-content p {
+    font-size: 18px;
+    max-width: 590px;
+    width: 100%;
+    margin: 20px 0 50px;
+}
+
+.kontaktieren-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    justify-content: space-between;
+}
+
+.kontaktieren-image {
+    max-width: 700px;
+}
+
+.kontaktieren-image img {
+    width: 100%;
+}
+
+section#kontaktieren {
+    padding: 100px 0;
+}
+.accordion-item a {
+    text-decoration: underline;
+    font-weight: 700;
+    color: #4d3720;
+}
+h2 {
+    hyphens: auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.lesson-thumbnail h2 {
+    font-size: 18px;
+}
+
+.lesson-item h2 {
+    font-size: 20px;
+}
+
+.lesson-modules {
+    font-size: 14px;
+}
+
+p.lesson-blocked-message {
+    font-size: 12px;
+}
+.welcome {
+    display: none;
+}
+
+
+.lesson-description {
+    margin: 30px 0 30px;
+}
+#complete-lesson,
+a.next-lesson-button {
+    background: #f7f2ee;
+    padding: 20px;
+    display: inline-flex;
+    font-weight: 600;
+    font-size: 20px;
+    text-align: center;
+    color: #000000;
+    cursor: pointer;
+    border: none;
+    border-radius: 500px;
+    padding: 21px 30px;
+    margin-bottom: 100px;
+}
+header.header.header-lk p {
+    display: none;
+}
+svg.menu-open {
+    display: none;
+}
+.header.fixed {
+    position: fixed;
+    top: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+section.booking {
+    background: #c5966b;
+    padding: 20px 0;
+}
+
+section.booking .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+section.booking h2 {
+    font-weight: 500;
+    font-size: 20px;
+    color: #fff;
+}
+
+section.booking a {
+    border-radius: 20px;
+    padding: 10px 20px;
+    background: #fff;
+    font-weight: 400;
+    font-size: 14px;
+    color: #4d3720;
+}
+p.footer-warning {
+    color: #ffff;
+    font-size: 16px;
+    margin-top: 40px;
+    text-align: center;
+}
+.menu-button__wrapper {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.anmelden__wrapper svg {
+    width: 40px;
+    height: 40px;
+}
+.anmelden__wrapper a {
+    font-weight: 400;
+    font-size: 16px;
+    color: #4d3720;
+    font-family: 'Josefin Sans';
+}
+
+.anmelden__wrapper {
+    background: rgba(197, 150, 107, 0.2);
+    padding: 0 0 0 12px;
+    border-radius: 500px;
+}
+.lesson-description a {
+    color: #4d3720;
+    text-decoration: underline;
+}
+.footer_wrap-maps {
+    border-radius: 20px;
+    overflow: hidden;
+    height: 340px;
+}
+a.btn-back.btn {
+    margin: 40px 0;
+}
+article.lesson-details .lesson-modules {
+    margin-bottom: 20px;
+    font-size: 25px;
+    text-transform: uppercase;
+    color: #4d3720;
+    font-weight: 400;
+    margin: 0 0 20px 0;
+    text-decoration: underline;
+    font-family: 'Josefin Sans', serif;
+}
+.lesson-description img {
+    width: 100%;
+    max-width: 450px;
+    display: block;
+    margin: 0 auto 20px;
+}
+.payment-footer p {
+    color: #ffff;
+    font-size: 16px;
+    text-align: center;
+}
+
+.payment-logos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 50px 0 20px;
+    gap: 20px;
+	justify-content: center;
+}
+
+.payment-logos img {
+    max-width: 80px;
+}
+.social__wrapper-footer a {
+    display: flex;
+    gap: 10px;
+    font-size: 25px !important;
+    flex-direction: column;
+    align-items: center;
+}
+
+.social__wrapper-footer {
+    margin-top: 50px;
+}
+
+
+.social__wrapper-footer svg {
+    width: 40px;
+    height: 40px;
+}
+.whatsapp_wrapper {
+    position: fixed;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    bottom: 40px;
+    right: 20px;
+    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp_wrapper svg {
+    width: 30px;
+    height: 30px;
+}
+
+.whatsapp_wrapper-wrap a {
+    color: #000;
+}
+
+.hero-image__mobile {
+    display: none;
+}
+.preparation-wrapper {
+    flex: 1;
+}
+
+.preparation__wrapper {
+    flex: 1;
+}
+
+button#toggleText {
+    margin-top: 20px;
+}
+/* Для экранов от 1320px до 1469px */
+@media (max-width: 1469px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
+/* Для экранов от 1140px до 1319px */
+@media (max-width: 1319px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* Для экранов от 960px до 1139px */
+@media (max-width: 1139px) {
+    .container {
+        max-width: 960px;
+    }
+    svg.menu-open {
+        display: block;
+    }
+}
+
+/* Для экранов от 720px до 959px */
+@media (max-width: 959px) {
+    .container {
+        max-width: 720px;
+    }
+    .group-fields a {
+        width: 40%;
+    }
+    .menu {
+        display: none;
+    }
+    .menu.active {
+        display: block;
+        position: absolute;
+        top: 200px;
+    }
+    .menu.active::before {
+	  content: "";
+	  position: fixed; 
+	  top: 0;
+	  left: 0;
+	  width: 100vw;
+	  height: 100vh;
+	  background-color: white;
+	  z-index: 80;
+	}
+ul.menu-list {
+    position: relative;
+    z-index: 100;
+    flex-direction: column;
+    gap: 10px;
+ 
+}
+.logo {
+    position: relative;
+    z-index: 100;
+}
+
+svg.menu-open {
+    position: relative;
+    z-index: 100;
+}
+    header.header {
+        padding: 10px 0;
+    }
+    
+    .hero-content {
+        padding: 40px 0 100px;
+    }
+    
+    .hero-image {
+        right: -100px;
+    }
+    
+    p.hero-description {
+        max-width: 400px;
+    }
+    
+    .preparation {
+        flex-wrap: wrap;
+    }
+    
+    section.home-1 {
+        padding: 60px 0;
+    }
+    
+    section.home-2 {
+        padding: 60px 0;
+    }
+    
+    ul.features__list {
+        margin: 0;
+        gap: 10px;
+    }
+    
+    li.features__item {
+        padding: 0;
+        flex: 100%;
+    }
+    
+    section.hero-3 {
+        padding: 60px 0;
+    }
+    
+    .success {
+        flex-wrap: wrap;
+    }
+    
+    section.hero-4 {
+        padding: 60px 0;
+    }
+    
+    li.tarif__item {
+        padding: 0;
+        flex: 100%;
+    }
+    
+    ul.tarif__list {
+        margin: 40px 0 0 0;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    section.hero-5 {
+        padding: 60px 0;
+    }
+    
+    section.home-6 {
+        padding: 60px 0;
+    }
+    
+    .kontaktieren-wrapper {
+        padding: 60px 0;
+    }
+    
+    .kontaktieren-wrapper {
+        flex-direction: column;
+    }
+    
+    .kontaktieren-content {
+        width: 100%;
+    }
+	.modules-tabs ul.tabs {
+		flex-wrap: nowrap;
+		overflow: scroll;
+		flex-direction: row;
+	}
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+	}
+.account-left {
+    flex: 1;
+    padding: 0;
+    border-right: 1px solid #4d372000;
+}
+
+li.tab-item {
+    white-space: nowrap;
+}
+
+
+.lesson-item__wrapper {
+    flex: 0 1 50%;
+}
+.welcome {
+    display: none;
+}
+.hero-image {
+    right: 0;
+    max-width: 170px;
+}
+.preparation {
+    flex-direction: column;
+}
+
+
+}
+
+/* Для экранов от 540px до 719px */
+@media (max-width: 719px) {
+    .container {
+/*         max-width: 540px; */
+    }
+    .group-fields div {
+        flex-direction: column;
+    }
+    
+    .group-fields a {
+        width: 100%;
+    }
+    h1.hero-title {
+        font-size: 35px;
+    }
+    
+    p.hero-description {
+        font-size: 14px;
+    }
+    
+    .hero-image {
+        max-width: 300px;
+    }
+    a.btn-back.btn {
+        margin: 20px 0;
+        font-size: 16px;
+    }
+    
+    article.lesson-details .lesson-modules {
+        font-size: 14px;
+    }
+    #complete-lesson, a.next-lesson-button {
+        font-size: 14px;
+        width: 100%;
+        text-align: center;
+        display: block;
+    }
+    .hero-image {
+    max-width: 40%;
+    width: 100%;
+    right: -10%;
+}
+
+.hero-content {
+    max-width: 70%;
+}
+
+}
+
+/* Для экранов от 376px до 539px */
+@media (max-width: 539px) {
+    .container {
+/*         max-width: 420px; */
+    }
+    h1.hero-title {
+        font-size: 35px;
+    }
+    
+    p.hero-description {
+        font-size: 14px;
+    }
+    
+    .hero-image {
+        max-width: 300px;
+    }
+    
+    .container {
+        padding: 0 10px;
+    }
+    
+    .logo {
+        max-width: 40px;
+    }
+    
+    button.menu-button {
+        font-size: 14px;
+    }
+    
+    button.menu-button svg {
+        width: 30px;
+        height: 30px;
+    }
+    
+    p.hero-description {
+        margin: 30px 0 40px;
+    }
+    
+    .hero-image {
+        max-width: 240px;
+    }
+    
+    p.hero-description {
+        max-width: 200px;
+    }
+    
+    button.hero-button.btn {
+        font-size: 16px;
+    }
+    
+    p.preparation__desc {
+        font-size: 20px;
+    }
+    
+    p.preparation__content {
+        font-size: 18px;
+    }
+    
+    .features__list-wrap {
+        padding: 30px 20px;
+        border-radius: 20px;
+        gap: 10px;
+    }
+    
+    .features__list-wrap p {
+        font-size: 14px;
+    }
+    
+    .features__list-wrap img {
+        max-width: 30px;
+    }
+    
+    h2.success-title {
+        font-size: 30px;
+        margin-bottom: 40px;
+    }
+    
+    p.success-description {
+        font-size: 14px;
+    }
+    
+    span.success-desc {
+        font-size: 16px;
+    }
+    
+    button.success-button.btn {
+        width: 100%;
+        font-size: 16px;
+    }
+    
+    h2.tarif__title {
+        font-size: 30px;
+    }
+    
+    .tarif_list-wrapper {
+        border-radius: 20px;
+        padding: 20px 10px;
+    }
+    
+    .tarif_list-wrapper span {
+        border-radius: 20px;
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    h3.tarif__item-title {
+        font-size: 14px;
+        margin: 20px 0;
+    }
+    
+    p.tarif__item-desc {
+        font-size: 12px;
+    }
+    
+    li.tarif__item-wrap-item h4 {
+        font-size: 14px;
+    }
+    
+    li.tarif__item-wrap-item ol {
+        font-size: 12px;
+    }
+    
+    a.tarif-button.btn.button.buy-now-button {
+        font-size: 16px;
+        padding: 15px 30px;
+        line-height: normal;
+    }
+    
+    .tarif-sertifikat h4 {
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    .tarif-sertifikat p {
+        font-size: 14px;
+    }
+    
+    .reviews h2 {
+        font-size: 30px;
+    }
+    
+    li.nav-item {
+        width: 100%;
+    }
+    
+    .nav-tabs .nav-link {
+        width: 100%;
+        font-size: 14px;
+    }
+    
+    ul#myTab {
+        gap: 10px;
+    }
+    
+    h2.faq-title {
+        font-size: 30px;
+    }
+    
+    button.accordion-button {
+        font-size: 16px;
+        padding: 20px 10px;
+        gap: 10px;
+    }
+    
+    .accordion-body {
+        padding: 0 10px 20px 10px;
+    }
+    
+    .accordion-body p {
+        font-size: 12px;
+    }
+    
+    section#kontaktieren {
+        padding: 60px 0;
+    }
+    
+    .kontaktieren-wrapper {
+        padding: 0;
+    }
+    
+    h2.kontaktieren-title {
+        font-size: 30px;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .kontaktieren-content p {
+        font-size: 14px;
+    }
+    
+    .btn.btn-cf7 {
+        font-size: 16px;
+    }
+    
+    .kontaktieren-wrapper {
+        gap: 0;
+    }
+    
+    footer.footer {
+        padding: 60px 0;
+    }
+    
+    .footer_wrap {
+        gap: 10px;
+        flex-direction: column;
+        align-items: start;
+    }
+    
+    .footer_wrap img {
+        margin-bottom: 30px;
+    }
+    
+    .footer_wrap a {
+        font-size: 14px !important;
+    }
+    
+    .footer_wrap svg {
+        width: 30px;
+        height: 30px;
+        margin-right: 10px;
+    }
+    
+    .footer-rechtliches {
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+    }
+    
+    .footer-rechtliches a {
+        font-size: 14px !important;
+    }
+    
+    .footer_wrap-text {
+        flex-direction: column;
+        align-items: start;
+        gap: 10px;
+    }
+    
+    .footer_wrap-text a {
+        font-size: 14px !important;
+    }
+.slider-video {
+    margin-right: 0;
+}
+
+.slider__foto img {
+    margin-right: 0;
+}
+
+.slider .slick-dots {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0;
+}
+
+.slider .slick-dots li {
+    border-radius: 0;
+    height: 5px;
+    width: 10px;
+}
+section.hero {
+    overflow: hidden;
+}
+.lesson__wrapper {
+    margin: -5px;
+}
+
+.lesson-item__wrapper {
+    padding: 5px;
+    flex: 0 1 100%;
+}
+.anmelden__wrapper svg {
+    width: 32px;
+    height: 32px;
+}
+article.lesson-details h1 {
+    font-size: 20px;
+}
+.thankyou__wrapper {
+    padding: 30px 10px;
+}
+
+.thankyou__wrapper h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.thankyou__wrapper p {
+    font-size: 16px;
+}
+ .social__wrapper-footer a {
+    font-size: 16px !important;
+}
+
+.social__wrapper-footer svg {
+    width: 30px;
+    height: 30px;
+}
+.hero-content {
+    max-width: 100%;
+}
+
+.hero-image {
+    max-width: 35%;
+    right: -5%;
+}
+
+p.hero-description {
+    max-width: none;
+}
+
+.hero-wrapper {
+    max-width: 70%;
+}
+}
+
+/* Для экранов от 375px до 419px */
+@media (max-width: 419px) {
+    .container {
+/*         max-width: 375px; */
+    }
+.lesson__wrapper {
+    margin: -5px;
+}
+
+.lesson-item__wrapper {
+    padding: 5px;
+    flex: 0 1 100%;
+}
+
+h1.available_lessons {
+    font-size: 18px;
+}
+
+.modules-tabs li.tab-item {
+    font-size: 12px;
+}
+
+.user-lessons h2 {
+    font-size: 18px;
+}
+
+a.lesson-btn.btn {
+    font-size: 14px;
+    text-align: justify;
+    padding: 15px;
+}
+button.btn-back.btn {
+    font-size: 12px;
+    color: #4d3720;
+    background: none;
+    padding: 0;
+}
+
+article.lesson-details h1 {
+    font-size: 20px;
+}
+section.booking h2 {
+    font-size: 12px;
+}
+
+section.booking a {
+    padding: 5px 10px;
+    font-size: 10px;
+    border-radius: 5px;
+}
+p.footer-warning {
+    font-size: 12px;
+}
+.payment-logos img {
+    max-width: 50px;
+}
+
+.payment-logos {
+    gap: 10px;
+}
+.payment-footer p {
+    font-size: 12px;
+}
+.whatsapp_wrapper {
+    font-size: 14px;
+    padding: 10px;
+    bottom: 10px;
+    right: 10px;
+}
+
+.whatsapp_wrapper svg {
+    width: 16px;
+}
+}
+
+/* Для экранов меньше 375px */
+@media (max-width: 374px) {
+    .container {
+        max-width: 100%;
+        padding: 0 10px;
+    }
+}

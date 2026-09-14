@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: DejaVu Sans, sans-serif;
+      font-size: 12px;
+    }
+    .header, .info, .footer {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .header-left {
+      float: left;
+      width: 50%;
+    }
+    .header-right {
+      float: right;
+      width: 40%;
+      text-align: right;
+    }
+    .clear { clear: both; }
+
+    .kunden, .anbieter {
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table thead {
+      background-color: #efefef;
+      font-weight: bold;
+    }
+
+    table, th, td {
+      border: 1px solid #000;
+    }
+
+    th, td {
+      padding: 6px;
+      text-align: left;
+    }
+
+    .summary td {
+      border: none;
+    }
+
+    .summary {
+      margin: 20px 0;
+      width: 100%;
+    }
+
+    .summary td:last-child {
+      text-align: right;
+    }
+
+    .bold {
+      font-weight: bold;
+    }
+
+    .right {
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <strong>LYNIK</strong><br>
+      Hallorenring 3b,<br>
+      06108 Halle
+    </div>
+    <div class="header-right">
+      <strong>Rechnung</strong><br>
+      Datum: {{datum}}<br>
+      Rechnung: {{rechnung_nr}}
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <!-- Customer details are supplied at runtime in a private deployment. -->
+
+  <div class="anbieter"><strong>Demo Course Studio</strong><br>Example Street 1<br>00000 Example City<br>E-Mail: contact@example.com</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Menge</th>
+        <th>Beschreibung</th>
+        <th>€/Einheit</th>
+        <th>Steuersatz</th>
+        <th>Netto</th>
+        <th>MwSt</th>
+        <th>Gesamt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>{{produkt}}</td>
+        <td>{{einheit}}</td>
+        <td>19%</td>
+        <td>{{netto}}</td>
+        <td>{{mwst}}</td>
+        <td>{{gesamt}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="summary">
+    <tr><td>Zwischensumme</td><td>{{gesamt}}</td></tr>
+    <tr><td>Netto 19%</td><td>{{netto}}</td></tr>
+    <tr><td>MwSt 19%</td><td>{{mwst}}</td></tr>
+    <tr><td class="bold">Gesamt</td><td class="bold">{{gesamt}}</td></tr>
+    <tr><td colspan="2">Gegeben per Stripe Checkout</td></tr>
+  </table>
+  <div class="fotter">
+    <div class="header-left">
+      <strong>Commerzbank</strong><br>
+      IBAN DE 79 8004 0000 0320 4450 00<br>
+      BIC COBADEFFXXX
+    </div>
+    <div class="header-right">
+      <strong>USt.-ID: 110/266/04275</strong><br>
+      Geschäftsführer:<br>
+      Veronika Scharov
+    </div>
+    <div class="clear"></div>
+  </div>
+  <p>Vielen Dank für Ihren Besuch!</p>
+</body>
+</html>

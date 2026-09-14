@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @page {
+      margin: 0;
+      size: 816pt 576pt; /* 1085 / 1.333 и 768 / 1.333 */
+    }
+    body {
+      margin: 0;
+      width: 816pt;
+      height: 576pt;
+      background-image: url('https://lynik.eu/wp-content/uploads/2025/04/photo_2025-03-04_18-02-01.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      font-family: 'Josefin Sans', serif;
+      position: relative;
+    }
+    .name {
+      position: absolute;
+      top: 231pt;
+      width: 100%;
+      text-align: center;
+      font-size: 26pt;
+      font-weight: 400;
+      color: #4d3720;
+    }
+    .date {
+      position: absolute;
+      left: 115pt;
+      bottom: 48pt;
+      font-size: 12pt;
+    }
+  </style>
+  </head>
+<body>
+  <div class="name">{{name}}</div>
+  <div class="date">{{date}}</div>
+</body>
+</html>
