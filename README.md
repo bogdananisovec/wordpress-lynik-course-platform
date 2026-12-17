@@ -2,7 +2,7 @@
 
 A custom beauty-studio website with course purchasing and restricted learning content.
 
-[Deutsch](README.de.md) · [Developer portfolio](https://portfolio.bogdananisovec.workers.dev/)
+[Deutsch](README.de.md) · [Developer portfolio](https://bohdan-anisovets.com/) · [View project](https://bohdan-anisovets.com/projects/lynik/)
 
 ![Project preview](docs/preview-1.webp)
 
