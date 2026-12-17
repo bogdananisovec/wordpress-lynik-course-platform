@@ -344,7 +344,7 @@ add_action('init', 'add_custom_roles');
 
 
 
-add_action('woocommerce_order_status_completed', 'assign_role_after_purchase');
+add_action('woocommerce_order_status_completed', 'lynik_completed_order_access');
 
 
 
@@ -517,7 +517,7 @@ add_action('wp_enqueue_scripts', 'my_enqueue_scripts');
 add_action('template_redirect', 'clear_cart_on_exit_checkout');
 function clear_cart_on_exit_checkout() {
     // Проверяем, находимся ли мы на странице оформления заказа
-    if (is_checkout() && !is_order_received_page()) {
+    if (function_exists('WC') && WC()->session && is_checkout() && !is_order_received_page()) {
         // Устанавливаем сессию, которая указывает, что корзина должна быть очищена
         WC()->session->set('clear_cart_on_exit', true);
     }
@@ -526,38 +526,12 @@ function clear_cart_on_exit_checkout() {
 add_action('wp_footer', 'clear_cart_on_checkout_exit');
 function clear_cart_on_checkout_exit() {
     // Проверяем, если сессия установлена и находимся не на странице оформления заказа
-    if (WC()->session->get('clear_cart_on_exit') && !is_checkout()) {
+    if (function_exists('WC') && WC()->session && WC()->cart && WC()->session->get('clear_cart_on_exit') && !is_checkout()) {
         WC()->cart->empty_cart();  // Очищаем корзину
         WC()->session->__unset('clear_cart_on_exit'); // Удаляем сессию
     }
 }
 
-
-
-
-
-
-// Стрип
-
-// --- Генерация пароля и письмо при создании пользователя ---
-add_action('woocommerce_created_customer', 'generate_password_for_new_user');
-function generate_password_for_new_user($user_id) {
-    $user = get_user_by('id', $user_id);
-    $password = wp_generate_password();
-    wp_set_password($password, $user->ID);
-
-    $login_url = wp_login_url();
-
-    $email_content = "Vielen Dank für Ihre Registrierung auf unserer Website!\n\n";
-    $email_content .= "Ihr Benutzername: {$user->user_login}\n";
-    $email_content .= "Ihre E-Mail-Adresse: {$user->user_email}\n";
-    $email_content .= "Ihr Passwort: {$password}\n\n";
-    $email_content .= "Jetzt einloggen: https://lynik.eu/my-account";
-
-    wp_mail($user->user_email, 'Willkommen auf der Website! Ihre Zugangsdaten', $email_content);
-}
-
-// --- SVG ---
 add_filter('upload_mimes', 'allow_svg_upload');
 function allow_svg_upload($mimes) {
     $mimes['svg'] = 'image/svg+xml';
@@ -574,234 +548,16 @@ function auto_complete_paid_order($order_id) {
     }
 }
 
-// --- Stripe: Checkout Session ---
-if (file_exists(get_template_directory() . '/vendor/autoload.php')) {
-    require_once get_template_directory() . '/vendor/autoload.php';
-}
-if (class_exists('\Stripe\Stripe')) { \Stripe\Stripe::setApiKey(getenv('LYNIK_STRIPE_SECRET_KEY') ?: ''); }
+require_once __DIR__ . '/inc/course-access.php';
+require_once __DIR__ . '/inc/receipt.php';
+require_once __DIR__ . '/inc/checkout.php';
 
-add_action('rest_api_init', function () {
-    register_rest_route('custom/v1', '/create-checkout/', [
-        'methods'             => 'POST',
-        'callback'            => 'custom_create_stripe_checkout_session',
-        'permission_callback' => '__return_true'
-    ]);
-});
-
-function custom_create_stripe_checkout_session($request) {
-    if (!class_exists('\Stripe\Stripe') || !getenv('LYNIK_STRIPE_SECRET_KEY')) {
-        return new WP_Error('demo_payments_disabled', 'Payments are not configured in this portfolio copy.', ['status' => 503]);
-    }
-    $params       = $request->get_json_params();
-    $email        = sanitize_email($params['email']);
-    $name         = sanitize_text_field($params['name']);
-    $variation_id = intval($params['variation_id'] ?? 0);
-
-    // Определяем ID основного продукта и объект товара
-    if ( $variation_id && get_post_type($variation_id) === 'product_variation' ) {
-        $product_id = wp_get_post_parent_id($variation_id);
-        $product    = wc_get_product( $variation_id );
-    } else {
-        $product_id = $variation_id;
-        $product    = wc_get_product( $product_id );
-    }
-
-    if ( ! $product ) {
-        return new WP_Error('invalid_product', 'Продукт не найден', ['status' => 400]);
-    }
-
-    // Получаем цену (например "10.99") и переводим в центы
-    $price_decimal    = (float) $product->get_price();
-    $amount_in_cents  = (int) round( $price_decimal * 100 );
-
-    $YOUR_DOMAIN = get_site_url();
-
-    try {
-        $session = \Stripe\Checkout\Session::create([
-            'mode'                            => 'payment',
-            'locale'                          => 'de',
-            'line_items'                      => [[
-                'price_data' => [
-                    'currency'    => 'eur',
-                    'unit_amount' => $amount_in_cents,
-                    'product_data'=> [
-                        'name'     => $product->get_name(),
-                        'tax_code' => 'txcd_20030000',
-                    ],
-                ],
-                'quantity'   => 1,
-            ]],
-            'automatic_tax'                   => ['enabled' => true],
-            'shipping_address_collection'     => ['allowed_countries' => ['DE']],
-            'customer_email'                  => $email,
-            'metadata'                        => [
-                'product_name' => $product->get_name(),
-                'variation_id'=> $variation_id,
-                'product_id'  => $product_id,
-            ],
-            'success_url' => $YOUR_DOMAIN . '/danke/?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url'  => $YOUR_DOMAIN . '/',
-        ]);
-
-        return ['url' => $session->url];
-
-    } catch (Exception $e) {
-        return new WP_Error('stripe_error', $e->getMessage(), ['status' => 500]);
-    }
-}
-
-// --- Stripe: Webhook ---
-add_action('rest_api_init', function () {
-    register_rest_route('stripe', '/webhook', [
-        'methods'             => 'POST',
-        'callback'            => 'handle_stripe_webhook',
-        'permission_callback' => '__return_true',
-    ]);
-});
-function handle_stripe_webhook(WP_REST_Request $request) {
-    if (file_exists(get_template_directory() . '/vendor/autoload.php')) {
-    require_once get_template_directory() . '/vendor/autoload.php';
-}
-    if (class_exists('\Stripe\Stripe')) { \Stripe\Stripe::setApiKey(getenv('LYNIK_STRIPE_SECRET_KEY') ?: ''); }
-
-    $payload = $request->get_body();
-    if (!class_exists('\Stripe\Webhook') || !getenv('LYNIK_STRIPE_WEBHOOK_SECRET')) {
-        return new WP_REST_Response(['error' => 'Payments are not configured'], 503);
-    }
-    try {
-        $event = \Stripe\Webhook::constructEvent($payload, $request->get_header('stripe-signature'), getenv('LYNIK_STRIPE_WEBHOOK_SECRET'));
-    } catch (\Exception $error) {
-        return new WP_REST_Response(['error' => 'Invalid webhook signature'], 400);
-    }
-
-    if (!$event || !isset($event->type)) {
-        return new WP_REST_Response(['error' => 'Invalid payload'], 400);
-    }
-
-    if ($event->type === 'checkout.session.completed') {
-        $session = $event->data->object;
-        $email = sanitize_email($session->customer_email ?? '');
-        $product_name = $session->metadata->product_name ?? 'basic';
-        $product_id = intval($session->metadata->product_id ?? 0);
-
-        if (!$email) return new WP_REST_Response(['error' => 'No email found'], 400);
-
-        $payment_intent_id = $session->payment_intent;
-        $payment_intent = \Stripe\PaymentIntent::retrieve($payment_intent_id);
-        $charge = $payment_intent->charges->data[0];
-        $receipt_number = $charge->receipt_number ?: strtoupper(substr($session->id, -6));
-
-        $user = get_user_by('email', $email);
-        if (!$user) {
-            $password = wp_generate_password();
-            $user_id = wp_create_user($email, $password, $email);
-            $user = get_user_by('id', $user_id);
-        } else {
-            $password = 'bereits vorhanden';
-        }
-
-        if ($user && !is_wp_error($user)) {
-            assign_user_role_by_product_id($user, $product_id);
-        }
-
-        $total = $session->amount_total / 100;
-        $netto = round($total / 1.19, 2);
-        $mwst = round($total - $netto, 2);
-        $einheit = $netto;
-
-        require_once get_template_directory() . '/stripe-pdf-invoice/generate-pdf.php';
-        $pdf = generate_invoice_pdf([
-            'product' => $product_name,
-            'invoice_number' => $receipt_number,
-            'einheit' => $einheit,
-            'netto' => $netto,
-            'mwst' => $mwst,
-            'gesamt' => $total,
-        ]);
-
-        $upload_dir = wp_upload_dir();
-        $pdf_path = $upload_dir['basedir'] . '/rechnung-' . time() . '.pdf';
-        file_put_contents($pdf_path, $pdf);
-
-        $login_url = wp_login_url();
-        $msg = "Vielen Dank für Ihren Kauf!\n\n";
-        $msg .= "Ihr Benutzername: {$email}\n";
-        $msg .= "Passwort festlegen: " . wp_lostpassword_url() . "\n\n";
-        $msg .= "Jetzt einloggen: {$login_url}";
-
-// Отправка клиенту
-wp_mail($email, 'Zugangsdaten zu Ihrem Kurs', $msg, [], [$pdf_path]);
-
-// Копия себе
-
-
-        return new WP_REST_Response(['status' => 'success'], 200);
-    }
-
-    return new WP_REST_Response(['status' => 'ignored'], 200);
-}
-
-// --- Назначение роли по product_id ---
-function assign_user_role_by_product_id($user, $product_id) {
-    if ( ! $user instanceof WP_User || user_can( $user, 'manage_options' ) ) {
-        return;
-    }
-
-    switch ($product_id) {
-        case 22:
-            $role = 'basic_student'; break;
-        case 25:
-            $role = 'advanced_student'; break;
-        case 23:
-            $role = 'premium_student'; break;
-        default:
-            $role = 'subscriber'; break;
-    }
-    $user->set_role($role);
-}
-
-
-
-
-// Планируем ежедневную проверку при активации темы
-if (!wp_next_scheduled('check_students_for_expiration')) {
-    wp_schedule_event(time(), 'daily', 'check_students_for_expiration');
-}
-
-// Хук задачи
-add_action('check_students_for_expiration', 'change_student_roles_after_one_year');
-
-function change_student_roles_after_one_year() {
-    $roles = ['basic_student', 'advanced_student', 'premium_student'];
-    $now = current_time('timestamp');
-
-    foreach ($roles as $role) {
-        $users = get_users([
-            'role'    => $role,
-            'number'  => -1,
-            'orderby' => 'registered',
-            'order'   => 'ASC',
-        ]);
-
-        foreach ($users as $user) {
-            $registered = strtotime($user->user_registered);
-            $year_after = strtotime('+1 year', $registered);
-
-            if ($now >= $year_after) {
-                $user->set_role('dostup_zakryt');
-            }
-        }
-    }
-}
-
-
-
-require_once get_template_directory() . '/stripe-pdf-invoice/dompdf/autoload.inc.php';
 use Dompdf\Dompdf;
 use Dompdf\Options;
 
 // --- Генерация PDF-сертификата ---
 function generate_certificate_pdf($name) {
+    if (!class_exists(Dompdf::class)) return false;
     $templatePath = get_template_directory() . '/stripe-pdf-invoice/certificate-template.html';
     if (!file_exists($templatePath)) return false;
 
@@ -850,14 +606,10 @@ function send_certificate_pdf(WP_REST_Request $request) {
         return new WP_REST_Response(['message' => 'Fehler bei der PDF-Erstellung'], 500);
     }
 
-    $upload_dir = wp_upload_dir();
-    $file_path = $upload_dir['basedir'] . '/certificate-' . time() . '.pdf';
-    file_put_contents($file_path, $pdf);
-
     $subject = 'Ihr Zertifikat';
     $message = "Sehr geehrte/r {$name},\n\nanbei finden Sie Ihr Zertifikat im Anhang.\n\nMit freundlichen Grüßen,\nLynik Team";
 
-    $sent = wp_mail($email, $subject, $message, [], [$file_path]);
+    $sent = lynik_mail_pdf($email, $subject, $message, $pdf, 'certificate');
 
     if ($sent) {
         return new WP_REST_Response(['message' => 'Zertifikat erfolgreich gesendet!'], 200);
@@ -865,14 +617,6 @@ function send_certificate_pdf(WP_REST_Request $request) {
         return new WP_REST_Response(['message' => 'Fehler beim E-Mail-Versand.'], 500);
     }
 }
-
-
-
-
-
-
-
-
 
 // Добавляем колонку "Дата регистрации" в список пользователей
 add_filter('manage_users_columns', 'add_user_registered_column');

@@ -14,6 +14,6 @@ WooCommerce-Produktdaten, Stripe Checkout, Rollen für Kursteilnehmer und PDF-Re
 
 ## Umfang dieser Veröffentlichung
 
-Legacy-Integrationsbeispiel: Zahlungen benötigen eigene Testschlüssel. Vor einem produktiven Einsatz müssen unter anderem Idempotenz, Produktzuordnung und Rechnungsanforderungen geprüft werden. Stripe SDK und Dompdf werden über Composer installiert.
+Legacy-Integrationsbeispiel: Zahlungen benötigen eigene Testschlüssel. Die Freischaltung gilt ab Zahlung für ein Jahr. Bestehende Konten ohne Ablaufdatum werden bei der täglichen Prüfung übersprungen. Vor dem Einsatz sind die Kaufhistorie, die Produktzuordnung und die Rechnungsanforderungen zu prüfen. Stripe SDK und Dompdf werden über Composer installiert.
 
 Dies ist eine eigenständige Portfolio-Kopie. Zugangsdaten, produktive Datenbanken und Kundenakten sind nicht enthalten. Technische Voraussetzungen, Startbefehle und Grenzen der Validierung stehen in der [englischen Dokumentation](README.md).
