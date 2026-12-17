@@ -2,7 +2,7 @@
 
 WordPress-Theme für ein Beauty-Studio mit Kursangebot und geschützten Lerninhalten.
 
-[English / Setup / Validierung](README.md) · [Portfolio](https://portfolio.bogdananisovec.workers.dev/)
+[English / Setup / Validierung](README.md) · [Portfolio](https://bohdan-anisovets.com/) · [Projekt ansehen](https://bohdan-anisovets.com/projects/lynik/)
 
 ## Mein Beitrag
 
